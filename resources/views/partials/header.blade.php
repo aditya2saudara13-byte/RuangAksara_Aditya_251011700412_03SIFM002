@@ -25,6 +25,9 @@
                 <li class="nav-item">
                     <a href="{{ url('/contact') }}" class="nav-link text-dark {{ Request::is('contact') ? 'active fw-bold' : '' }}">Kontak</a>
                 </li>
+                <li class="nav-item">
+                    <a href="{{ url('/admin') }}" class="nav-link text-dark {{ Request::is('admin') ? 'active fw-bold' : '' }}">Admin</a>
+                </li>
             </ul>
         </div>
     </div>

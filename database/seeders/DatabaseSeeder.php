@@ -5,25 +5,26 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
         // User::factory(10)->create();
 
-        // User::factory()->create([
-        //   'name' => 'Test User',
-        //   'email' => 'test@example.com',
-        //]);
-
-        $this->call([
-            BookSeeder::class,
+        User::factory()->create([
+            'name' => 'adit',
+            'email' => 'adit@example.com',
+            'password' => Hash::make('aditya123'),
         ]);
+
+        // Aktifkan lagi baris di bawah ini hanya pada database KOSONG (fresh),
+        // karena data buku sudah pernah di-seed sebelumnya.
+        // $this->call([
+        //     BookSeeder::class,
+        // ]);
     }
 }

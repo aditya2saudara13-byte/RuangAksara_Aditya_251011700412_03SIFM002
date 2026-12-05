@@ -8,6 +8,7 @@
     <h2 class="fw-bold">Katalog Buku</h2>
     <p class="text-muted">Koleksi novel serial Bumi karya Tere Liye</p>
 </div>
+
 <div class="row g-4">
     @foreach ($books as $book)
     <div class="col-sm-6 col-md-4 col-lg-3">
@@ -28,6 +29,9 @@
         </div>
     </div>
     @endforeach
+    <div class="d-flex justify-content-center mt-5">
+        {{ $books->links('pagination::bootstrap-5') }}
+    </div>
 </div>
 @if ($books->isEmpty())
     <p class="text-center text-muted mt-4">Data buku belum tersedia. Jalankan seeder terlebih dahulu.</p>
