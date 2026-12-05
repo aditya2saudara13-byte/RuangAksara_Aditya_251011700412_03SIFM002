@@ -38,6 +38,5 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 Route::get('/gas-seed', function () {
     \Illuminate\Support\Facades\Artisan::call('migrate:fresh --seed');
     \Illuminate\Support\Facades\Artisan::call('db:seed --class=BookSeeder --force');
-    \Illuminate\Support\Facades\Artisan::call('db:seed --class=DatabaseSeeder --force');
     return 'Berhasil diisi semua!';
 });
