@@ -2,7 +2,7 @@
     <div class="container d-flex flex-column align-items-center">
         <!-- Logo dan Nama Toko di Tengah -->
         <a class="navbar-brand d-flex flex-column align-items-center mx-0 mb-3" href="{{ url('/') }}">
-            <img src="{{ asset('images/logo.ruangaksara.jpeg') }}" alt="Logo" width="80" height="80" class="mb-2 rounded-circle object-fit-cover shadow-sm">
+            <img src="{{ asset('images/logo.RuangAksara.jpeg') }}" alt="Logo" width="80" height="80" class="mb-2 rounded-circle object-fit-cover shadow-sm">
             <span class="fs-4 fw-bold text-uppercase text-dark tracking-wide">RuangAksara</span>
         </a>
         
