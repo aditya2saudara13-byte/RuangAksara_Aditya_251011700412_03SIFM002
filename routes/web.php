@@ -35,3 +35,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 
     Route::resource('books', AdminBookController::class);
 });
+Route::get('/gas-seed', function () {
+    \Illuminate\Support\Facades\Artisan::call('migrate:fresh --seed');
+    \Illuminate\Support\Facades\Artisan::call('db:seed --class=BookSeeder');
+    return 'Berhasil diisi semua!';
+});
