@@ -76,10 +76,5 @@ return [
     'links' => [
         public_path('storage') => storage_path('app/public'),
     ],
-    Route::get('/storage/{filename}', function ($filename) {
-    $path = storage_path('app/public/' . $filename);
-    if (!File::exists($path)) abort(404);
-    return response()->file($path);
-    })->where('filename', '.*')
 
 ];
