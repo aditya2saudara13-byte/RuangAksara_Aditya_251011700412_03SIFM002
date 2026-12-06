@@ -1,45 +1,55 @@
 @extends('admin.template')
-@section('title', 'Dashboard')
+@section('title', 'Dashboard Admin')
 @section('content')
-<div class="row g-3 mb-4">
+
+<div class="row g-4 mb-4">
     <div class="col-md-4">
-        <div class="card border-0 shadow-sm bg-primary text-white h-100">
-            <div class="card-body">
-                <div class="small">Produk (Buku)</div>
-                <div class="display-6 fw-bold">{{ $totalBooks }}</div>
-                <a href="{{ route('admin.books.index') }}" class="stretched-link text-white small">Kelola produk</a>
+        <div class="stat-card" style="--c: #0d6efd;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-title">Produk (Buku)</div>
+                    <div class="stat-number">{{ $totalBooks }}</div>
+                </div>
+                <i class="bi bi-book-fill stat-icon"></i>
             </div>
+            <a href="{{ route('admin.books.index') }}" class="d-inline-block mt-3">Kelola produk <i class="bi bi-arrow-right"></i></a>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card border-0 shadow-sm bg-success text-white h-100">
-            <div class="card-body">
-                <div class="small">Artikel</div>
-                <div class="display-6 fw-bold">{{ $totalArticles }}</div>
-                <a href="{{ route('admin.articles.index') }}" class="stretched-link text-white small">Kelola artikel</a>
+        <div class="stat-card" style="--c: #198754;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-title">Artikel</div>
+                    <div class="stat-number">{{ $totalArticles }}</div>
+                </div>
+                <i class="bi bi-newspaper stat-icon"></i>
             </div>
+            <a href="{{ route('admin.articles.index') }}" class="d-inline-block mt-3">Kelola artikel <i class="bi bi-arrow-right"></i></a>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card border-0 shadow-sm bg-dark text-white h-100">
-            <div class="card-body">
-                <div class="small">Users</div>
-                <div class="display-6 fw-bold">{{ $totalUsers }}</div>
-                <a href="{{ route('admin.users.index') }}" class="stretched-link text-white small">Kelola user</a>
+        <div class="stat-card" style="--c: #212529;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-title">Users</div>
+                    <div class="stat-number">{{ $totalUsers }}</div>
+                </div>
+                <i class="bi bi-people-fill stat-icon"></i>
             </div>
+            <a href="{{ route('admin.users.index') }}" class="d-inline-block mt-3">Kelola user <i class="bi bi-arrow-right"></i></a>
         </div>
     </div>
 </div>
 
 <div class="card border-0 shadow-sm">
-    <div class="card-body">
-        <h5 class="mb-3">Menu Pengelolaan</h5>
-        <div class="d-flex flex-wrap gap-2">
-            <a href="{{ route('admin.profile.edit') }}" class="btn btn-outline-primary">Profil Perusahaan</a>
-            <a href="{{ route('admin.books.index') }}" class="btn btn-outline-primary">Produk (Buku)</a>
-            <a href="{{ route('admin.articles.index') }}" class="btn btn-outline-primary">Artikel</a>
-            <a href="{{ route('admin.users.index') }}" class="btn btn-outline-primary">Users</a>
-            <a href="{{ route('admin.books.pdf') }}" class="btn btn-danger" target="_blank">Cetak Laporan Buku (PDF)</a>
+    <div class="card-body p-4">
+        <h4 class="mb-3">Menu Pengelolaan</h4>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <a href="{{ route('admin.profile.edit') }}" class="btn btn-outline-secondary"><i class="bi bi-building"></i> Profil Perusahaan</a>
+            <a href="{{ route('admin.books.index') }}" class="btn btn-outline-primary"><i class="bi bi-book-fill"></i> Produk (Buku)</a>
+            <a href="{{ route('admin.articles.index') }}" class="btn btn-outline-success"><i class="bi bi-file-earmark-text-fill"></i> Artikel</a>
+            <a href="{{ route('admin.users.index') }}" class="btn btn-outline-dark"><i class="bi bi-person-fill-gear"></i> Users</a>
+            <a href="{{ route('admin.books.pdf') }}" target="_blank" class="btn btn-danger ms-auto"><i class="bi bi-file-earmark-pdf-fill"></i> Cetak Laporan Buku (PDF)</a>
         </div>
     </div>
 </div>
