@@ -215,7 +215,7 @@ class BookSeeder extends Seeder
         ];
 
         foreach ($books as $book) {
-            Book::create($book);
+            Book::updateOrCreate(['title' => $book['title']], $book);
         }
     }
 }

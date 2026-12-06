@@ -17,10 +17,13 @@
                     <a href="{{ url('/') }}" class="nav-link text-dark {{ Request::is('/') ? 'active fw-bold' : '' }}">Beranda</a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ url('/about') }}" class="nav-link text-dark {{ Request::is('about') ? 'active fw-bold' : '' }}">Tentang Toko</a>
+                    <a href="{{ url('/katalog') }}" class="nav-link text-dark {{ Request::is('katalog*') ? 'active fw-bold' : '' }}">Katalog Buku</a>
+                </li>
+                 <li class="nav-item">
+                    <a href="{{ url('/artikel') }}" class="nav-link text-dark {{ Request::is('artikel*') ? 'active fw-bold' : '' }}">Artikel</a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ url('/katalog') }}" class="nav-link text-dark {{ Request::is('katalog*') ? 'active fw-bold' : '' }}">Katalog Buku</a>
+                    <a href="{{ url('/about') }}" class="nav-link text-dark {{ Request::is('about') ? 'active fw-bold' : '' }}">Tentang Toko</a>
                 </li>
                 <li class="nav-item">
                     <a href="{{ url('/contact') }}" class="nav-link text-dark {{ Request::is('contact') ? 'active fw-bold' : '' }}">Kontak</a>

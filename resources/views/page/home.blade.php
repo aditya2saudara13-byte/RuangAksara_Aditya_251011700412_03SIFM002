@@ -61,4 +61,32 @@
             <a href="{{ url('/katalog') }}" class="btn btn-outline-dark mt-3 px-4 rounded-pill">Lihat Katalog Buku - Rp 98.000</a>
         </div>
     </div>
+        @if ($articles->isNotEmpty())
+    <div class="mt-5 mb-5">
+        <div class="d-flex justify-content-between align-items-end mb-3">
+            <h3 class="fw-bold mb-0">Artikel Terbaru</h3>
+            <a href="{{ route('article.index') }}" class="text-decoration-none">Lihat semua &rarr;</a>
+        </div>
+        <div class="row g-4">
+            @foreach ($articles as $article)
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    @if ($article->image)
+                        <img src="{{ asset('uploads/articles/' . $article->image) }}" alt="{{ $article->title }}"
+                            class="card-img-top" style="height: 180px; object-fit: cover;">
+                    @endif
+                    <div class="card-body">
+                        <h5 class="card-title">{{ $article->title }}</h5>
+                        <p class="card-text text-muted">{{ Str::limit($article->content, 100) }}</p>
+                    </div>
+                    <div class="card-footer bg-white border-0 pb-3">
+                        <small class="text-muted d-block mb-2">{{ $article->author }} &middot; {{ $article->created_at->format('d M Y') }}</small>
+                        <a href="{{ route('article.show', $article->id) }}" class="btn btn-outline-dark w-100">Baca Selengkapnya</a>
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+    @endif
 @endsection

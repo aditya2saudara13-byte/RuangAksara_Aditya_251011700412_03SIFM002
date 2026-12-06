@@ -52,8 +52,8 @@
             </a>
             <div class="small">
                 <a href="{{ url('/') }}">Beranda</a><span class="footer-sep">|</span>
-                <a href="{{ url('/about') }}">Tentang Toko</a><span class="footer-sep">|</span>
                 <a href="{{ url('/katalog') }}">Katalog buku</a><span class="footer-sep">|</span>
+                <a href="{{ url('/artikel') }}">Artikel</a><span class="footer-sep">|</span>
                 <a href="{{ url('/contact') }}">Kontak</a>
             </div>
         </div>

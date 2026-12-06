@@ -13,18 +13,19 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::updateOrCreate(
+            ['email' => 'adit@example.com'],
+            [
+                'name'     => 'adit',
+                'password' => Hash::make('aditya123'),
+                'role'     => 'admin',
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'adit',
-            'email' => 'adit@example.com',
-            'password' => Hash::make('aditya123'),
-        ]);
-
-        // Aktifkan lagi baris di bawah ini hanya pada database KOSONG (fresh),
-        // karena data buku sudah pernah di-seed sebelumnya.
-         $this->call([
-             BookSeeder::class,
+        $this->call([
+            AdminSeeder::class,
+            CompanyProfileSeeder::class,
+            BookSeeder::class,
         ]);
     }
 }

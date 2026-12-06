@@ -14,16 +14,25 @@
         <div class="card shadow p-4" style="width: 400px;">
             <h3 class="text-center text-primary">Login</h3>
             <div class="card-body">
-                @if (session('error'))
+                @if (session('success'))
+                    <div class="alert alert-success">
+                        {{ session('success') }}
+                    </div>
+                @endif
+                @if ($errors->any())
                     <div class="alert alert-danger">
-                        {{ session('error') }}
+                        <ul class="mb-0">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
                     </div>
                 @endif
                 <form action="{{ route('login.action') }}" method="POST">
                     @csrf
                     <div class="form-group">
                         <label for="email" class="form-label">Email</label>
-                        <input type="email" class="form-control" id="email" name="email" required>
+                        <input type="email" class="form-control" id="email" name="email" value="{{ old('email') }}" required>                    
                     </div>
                     <div class="form-group">
                         <label for="password" class="form-label">Password</label>
