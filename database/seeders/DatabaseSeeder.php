@@ -23,8 +23,8 @@ class DatabaseSeeder extends Seeder
 
         // Aktifkan lagi baris di bawah ini hanya pada database KOSONG (fresh),
         // karena data buku sudah pernah di-seed sebelumnya.
-        // $this->call([
-        //     BookSeeder::class,
-        // ]);
+         $this->call([
+             BookSeeder::class,
+        ]);
     }
 }

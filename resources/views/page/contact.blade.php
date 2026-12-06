@@ -6,7 +6,7 @@
         <div class="col-md-6">
             <div class="card shadow-sm border-0">
                 <div class="card-header bg-white text-center py-4">
-                    <img src="{{ asset('images/logo.ruangaksara.jpeg') }}" alt="Ikon Kontak" class="mb-3 rounded-circle shadow-sm" style="width: 80px; height: 80px; object-fit: cover;">
+                    <img src="{{ asset('images/logo.RuangAksara.jpeg') }}" alt="Ikon Kontak" class="mb-3 rounded-circle shadow-sm" style="width: 80px; height: 80px; object-fit: cover;">
                     <h4 class="mb-0 fw-bold">Hubungi Kami</h4>
                     <span class="badge bg-success mt-1">Buka Setiap Hari</span>
                 </div>
