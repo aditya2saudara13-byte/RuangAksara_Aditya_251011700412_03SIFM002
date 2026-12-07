@@ -84,7 +84,7 @@
 <script>
     $(document).ready(function () {
         const table = $('#tb_book').DataTable({
-            // Search & "show entries" memakai kontrol buatan sendiri di atas tabel
+
             layout: {
                 topStart: null,
                 topEnd: null,

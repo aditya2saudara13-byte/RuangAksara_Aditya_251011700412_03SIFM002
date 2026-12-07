@@ -70,7 +70,7 @@ class AdminBookController extends Controller
         ]);
 
         $book = Book::findOrFail($id);
-        $imagePath = $book->image; // Default to existing image path
+        $imagePath = $book->image; 
 
         if ($request->hasFile('image')) {
             $imagePath = time() . '_' . $request->file('image')->getClientOriginalName();
